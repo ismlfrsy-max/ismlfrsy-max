@@ -6,43 +6,88 @@
   <title>Tahfidz | Web PORTOFOLIO</title>
   <link rel="icon" type="image/png" href="logo.webp">
 
-  <!-- BOOTSTRAP 5 -->
+  <!-- BOOTSTRAP 5 & BOOTSTRAP ICONS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
-  <!-- THEME UNGU (SAMA KAYAK FILE KAMU) -->
+  <!-- THEME UNGU & CUSTOM STYLES -->
   <style>
     :root {
       --bs-primary: #6f42c1;
       --bs-primary-rgb: 111, 66, 193;
-      --bs-link-color: #6f42c1;
-      --bs-link-hover-color: #6f42c1;
+      --bs-link-color: #8c68cd;
+      --bs-link-hover-color: #b794f4;
       --bs-border-color: #6f42c1;
       --bs-focus-ring-color: rgba(111, 66, 193, .25);
     }
 
+    body {
+      background-color: #09090b;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(111, 66, 193, 0.22) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, nav, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #b794f4 !important;
+      font-weight: 600;
+    }
+
     .video-card {
-      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      background: linear-gradient(155deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid rgba(111, 66, 193, 0.5);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
     }
 
     .video-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 0.75rem 1.5rem rgba(111, 66, 193, 0.22) !important;
+      transform: translateY(-5px);
+      border-color: #9b72e8;
+      box-shadow: 0 0.9rem 1.8rem rgba(111, 66, 193, 0.28) !important;
+    }
+
+    .badge-purple {
+      background-color: rgba(111, 66, 193, 0.2);
+      color: #c4a7f7;
+      border: 1px solid rgba(111, 66, 193, 0.45);
     }
   </style>
 </head>
 
-<body class="bg-black text-light">
+<body class="text-light">
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black border-bottom border-primary">
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black bg-opacity-75 border-bottom border-primary" style="backdrop-filter: blur(10px);">
   <div class="container">
-    <a class="navbar-brand fw-bold text-primary" href="#">My PORTOFOLIO</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <a class="navbar-brand fw-bold text-primary" href="index.html">My PORTOFOLIO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto gap-3">
+      <ul class="navbar-nav ms-auto gap-lg-2">
         <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
@@ -57,13 +102,16 @@
 </nav>
 
 <!-- TAHFIDZ SECTION -->
-<section class="container py-5 mt-5">
+<main class="container py-5 mt-5">
 
   <!-- JUDUL -->
-  <div class="text-center mb-5">
-    <h1 class="fw-bold text-light">Tahfidz Al-Qur'an</h1>
-    <p class="text-primary mt-2">
-      Dokumentasi hafalan Al-Qur'an dalam bentuk video
+  <div class="text-center mb-5 pt-3">
+    <span class="badge badge-purple rounded-pill px-3 py-2 mb-2">
+      <i class="bi bi-collection-play me-1"></i>Dokumentasi Hafalan
+    </span>
+    <h1 class="fw-bold text-light display-6 mb-2">Tahfidz Al-Qur'an</h1>
+    <p class="text-secondary mb-0">
+      Dokumentasi hafalan dan tasmi' Al-Qur'an dalam bentuk video
     </p>
   </div>
 
@@ -72,70 +120,75 @@
 
     <!-- VIDEO 1 -->
     <div class="col-md-10 col-lg-8">
-      <div class="card video-card bg-black border border-primary shadow h-100 overflow-hidden">
-        <div class="ratio ratio-16x9">
+      <div class="card video-card shadow h-100 overflow-hidden">
+        <div class="ratio ratio-16x9 bg-black">
           <iframe
             src="https://www.youtube.com/embed/4T6rWGNO3MM?si=_s8MKuHllr8LSB_r"
-            title="Hafalan Juz 30"
+            title="Tasmi' Juz 30"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
             allowfullscreen>
           </iframe>
         </div>
-        <div class="card-body text-center">
-          <h6 class="text-primary mb-0">Tasmi' Juz 30</h6>
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <h6 class="text-light fw-semibold mb-0">Tasmi' Juz 30</h6>
+          <span class="badge badge-purple">Juz 30</span>
         </div>
       </div>
     </div>
 
     <!-- VIDEO 2 -->
     <div class="col-md-10 col-lg-8">
-      <div class="card video-card bg-black border border-primary shadow h-100 overflow-hidden">
-        <div class="ratio ratio-16x9">
+      <div class="card video-card shadow h-100 overflow-hidden">
+        <div class="ratio ratio-16x9 bg-black">
           <iframe
             src="https://www.youtube.com/embed/-K1JHiePCBk?si=Z1H087WQXd8-cT8E"
-            title="Dokumentasi Tahfidz 2"
+            title="Tasmi' Juz 29"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
             allowfullscreen>
           </iframe>
         </div>
-        <div class="card-body text-center">
-          <h6 class="text-primary mb-0">Tasmi' Juz 29</h6>
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <h6 class="text-light fw-semibold mb-0">Tasmi' Juz 29</h6>
+          <span class="badge badge-purple">Juz 29</span>
         </div>
       </div>
     </div>
 
+    <!-- VIDEO 3 -->
     <div class="col-md-10 col-lg-8">
-      <div class="card video-card bg-black border border-primary shadow h-100 overflow-hidden">
-        <div class="ratio ratio-16x9">
-            <iframe  
-            src="https://www.youtube.com/embed/po3xmCVjgCo?si=iz3kE2zMnZwD1yI_" 
-            title="YouTube video player"  
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
-            referrerpolicy="strict-origin-when-cross-origin" 
+      <div class="card video-card shadow h-100 overflow-hidden">
+        <div class="ratio ratio-16x9 bg-black">
+          <iframe
+            src="https://www.youtube.com/embed/po3xmCVjgCo?si=iz3kE2zMnZwD1yI_"
+            title="Tasmi' Juz 28"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
             allowfullscreen>
-            </iframe>
+          </iframe>
         </div>
-        <div class="card-body text-center">
-          <h6 class="text-primary mb-0">Tasmi' Juz 28</h6>
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <h6 class="text-light fw-semibold mb-0">Tasmi' Juz 28</h6>
+          <span class="badge badge-purple">Juz 28</span>
         </div>
       </div>
     </div>
 
   </div>
 
-</section>
+</main>
 
 <!-- FOOTER -->
-<footer class="bg-black border-top border-primary mt-5 py-3">
-  <div class="container text-primary text-center">
-    © 2025 Tahfidz – Web Profile Pribadi
+<footer class="bg-black border-top border-primary mt-5 py-4">
+  <div class="container text-center">
+    <p class="text-primary mb-0 small">© 2025 Tahfidz – Web Profile Pribadi</p>
   </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
-
-
