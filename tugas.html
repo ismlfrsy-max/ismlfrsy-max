@@ -3,42 +3,104 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Tugas</title>
+  <title>Tugas | Web PORTOFOLIO</title>
   <link rel="icon" type="image/png" href="logo.webp">
-  <!-- BOOTSTRAP 5 -->
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
 
-  <!-- THEME UNGU (SAMA) -->
+  <!-- BOOTSTRAP 5 & BOOTSTRAP ICONS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- THEME UNGU & CUSTOM STYLES -->
   <style>
-    :root{
-      --bs-primary:#6f42c1;
-      --bs-primary-rgb:111,66,193;
-      --bs-link-color:#6f42c1;
-      --bs-link-hover-color:#6f42c1;
-      --bs-border-color:#6f42c1;
-      --bs-focus-ring-color:rgba(111,66,193,.25);
+    :root {
+      --bs-primary: #6f42c1;
+      --bs-primary-rgb: 111, 66, 193;
+      --bs-link-color: #8c68cd;
+      --bs-link-hover-color: #b794f4;
+      --bs-border-color: #6f42c1;
+      --bs-focus-ring-color: rgba(111, 66, 193, .25);
+    }
+
+    body {
+      background-color: #09090b;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(111, 66, 193, 0.22) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, nav, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #b794f4 !important;
+      font-weight: 600;
+    }
+
+    .tugas-card {
+      background: linear-gradient(155deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid rgba(111, 66, 193, 0.5);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tugas-card:hover {
+      transform: translateY(-5px);
+      border-color: #9b72e8;
+      box-shadow: 0 0.9rem 1.8rem rgba(111, 66, 193, 0.28) !important;
+    }
+
+    .tugas-thumb {
+      width: 100%;
+      aspect-ratio: 16 / 10;
+      object-fit: cover;
+      border: 1px solid rgba(111, 66, 193, 0.25);
+    }
+
+    .badge-purple {
+      background-color: rgba(111, 66, 193, 0.2);
+      color: #c4a7f7;
+      border: 1px solid rgba(111, 66, 193, 0.45);
     }
   </style>
 </head>
 
-<body class="bg-black text-light">
+<body class="text-light">
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black border-bottom border-primary">
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black bg-opacity-75 border-bottom border-primary" style="backdrop-filter: blur(10px);">
   <div class="container">
-    <a class="navbar-brand fw-bold text-primary" href="#">My PORTOFOLIO</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <a class="navbar-brand fw-bold text-primary" href="index.html">My PORTOFOLIO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
 
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto gap-3">
+      <ul class="navbar-nav ms-auto gap-lg-2">
         <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tahfidz.html">Tahfidz</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tahajji.html">Tahajji</a></li>
-        <li class="nav-item"><a class="nav-link text-primary" href="tugas.html">Tugas</a></li>
+        <li class="nav-item"><a class="nav-link text-primary active" href="tugas.html">Tugas</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="mulazamah.html">Mulazamah</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasainggris.html">Bahasa Inggris</a></li>
       </ul>
@@ -46,76 +108,87 @@
   </div>
 </nav>
 
-<!-- IT SECTION -->
-<section class="container py-5 mt-5">
-  <div class="text-center mb-5">
-    <h1 class="fw-bold text-light">Tugas liburan</h1>
-    <p class="text-primary mt-2">
-      
+<!-- TUGAS SECTION -->
+<main class="container py-5 mt-5">
+
+  <!-- HEADER JUDUL -->
+  <div class="text-center mb-5 pt-3">
+    <span class="badge badge-purple rounded-pill px-3 py-2 mb-2">
+      <i class="bi bi-folder-check me-1"></i>Dokumentasi Tugas
+    </span>
+    <h1 class="fw-bold text-light display-6 mb-2">Tugas Liburan</h1>
+    <p class="text-secondary mb-0">
+      Kumpulan halaman tugas dan catatan selama masa liburan
     </p>
   </div>
+
   <!-- LINK GRID -->
   <div class="row g-4 justify-content-center">
 
-    <!-- LINK ITEM -->
-    <div class="col-md-6 col-lg-4 justify-content-center">
-      <a href="tugasdes.html" target="_blank" class="text-decoration-none">
-        <div class="card bg-black border border-primary shadow h-100 text-center">
-          <div class="card-body">
-            <h5 class="text-primary">Pelajaran Ramadhan</h5>
+    <!-- TUGAS 1 -->
+    <div class="col-md-6 col-lg-4">
+      <a href="tugasdes.html" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+        <div class="card tugas-card shadow h-100 text-center">
+          <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+            <h2 class="h6 text-primary fw-bold mb-0">Pelajaran Ramadhan</h2>
+            <span class="badge badge-purple">Halaman <i class="bi bi-box-arrow-up-right ms-1"></i></span>
           </div>
-            <div class="rounded-4 p-3">
-              <img
+          <div class="p-3 pt-1">
+            <img
               src="idul.png"
-              class="img-fluid rounded-3"
-              alt="Foto Tahajji">
-            </div>
+              class="img-fluid rounded-3 tugas-thumb"
+              alt="Ilustrasi Pelajaran Ramadhan"
+              loading="lazy">
+          </div>
         </div>
       </a>
     </div>
 
+    <!-- TUGAS 2 -->
     <div class="col-md-6 col-lg-4">
       <a href="tugasrama.html" class="text-decoration-none">
-        <div class="card bg-black border border-primary shadow h-100 text-center">
-          <div class="card-body">
-            <h5 class="text-primary">My Task on my Day Off</h5>
+        <div class="card tugas-card shadow h-100 text-center">
+          <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+            <h2 class="h6 text-primary fw-bold mb-0">My Task on my Day Off</h2>
+            <span class="badge badge-purple">Halaman</span>
           </div>
-          <div class="rounded-4 p-3">
-              <img
+          <div class="p-3 pt-1">
+            <img
               src="https://assets.pikiran-rakyat.com/crop/0x0:0x0/720x0/webp/photo/2025/11/30/561163982.jpg"
-              class="img-fluid rounded-3"
-              alt="Foto Tahajji">
+              class="img-fluid rounded-3 tugas-thumb"
+              alt="Ilustrasi My Task on my Day Off"
+              loading="lazy">
           </div>
-            
         </div>
       </a>
     </div>
+
+    <!-- TUGAS 3 -->
     <div class="col-md-6 col-lg-4">
       <a href="tugasakhirtahun.html" class="text-decoration-none">
-        <div class="card bg-black border border-primary shadow h-100 text-center">
-          <div class="card-body">
-            <h5 class="text-primary">tugas liburan</h5>
+        <div class="card tugas-card shadow h-100 text-center">
+          <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+            <h2 class="h6 text-primary fw-bold mb-0">Tugas Liburan</h2>
+            <span class="badge badge-purple">Halaman</span>
           </div>
-          <div class="rounded-4 p-3">
-              <img
+          <div class="p-3 pt-1">
+            <img
               src="https://i.pinimg.com/736x/dc/fc/5a/dcfc5a53e5f14a3c005ee528e5fe4900.jpg"
-              class="img-fluid rounded-3"
-              alt="Foto Tahajji">
+              class="img-fluid rounded-3 tugas-thumb"
+              alt="Ilustrasi Tugas Liburan"
+              loading="lazy">
           </div>
-            
         </div>
       </a>
     </div>
 
-
-    
   </div>
-</section>
+</main>
 
 <!-- FOOTER -->
-<footer class="bg-black border-top border-primary mt-5 py-3">
-  <div class="container text-primary text-center">
-    © 2025 IT – Web Profile Pribadi
+<footer class="bg-black border-top border-primary mt-5 py-4">
+  <div class="container text-center">
+    <p class="text-primary mb-0 small">© 2025 Tugas – Web Profile Pribadi</p>
   </div>
 </footer>
 
