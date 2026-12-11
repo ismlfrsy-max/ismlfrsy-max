@@ -6,39 +6,92 @@
   <title>Tahajji | Web PORTOFOLIO</title>
   <link rel="icon" type="image/png" href="logo.webp">
 
-  <!-- Bootstrap 5 -->
+  <!-- BOOTSTRAP 5 & BOOTSTRAP ICONS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
 
   <style>
-    :root{
-      /* KUNCI WARNA UNGU */
-      --bs-primary:#6f42c1;
-      --bs-primary-rgb:111,66,193;
+    :root {
+      --bs-primary: #6f42c1;
+      --bs-primary-rgb: 111, 66, 193;
+      --bs-link-color: #8c68cd;
+      --bs-link-hover-color: #b794f4;
+      --bs-border-color: #6f42c1;
+      --bs-focus-ring-color: rgba(111, 66, 193, .25);
+    }
 
-      --bs-link-color:#6f42c1;
-      --bs-link-hover-color:#6f42c1;
+    body {
+      background-color: #09090b;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-      --bs-border-color:#6f42c1;
-      --bs-focus-ring-color:rgba(111,66,193,.25);
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(111, 66, 193, 0.22) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, nav, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #b794f4 !important;
+      font-weight: 600;
+    }
+
+    .tahajji-card {
+      background: linear-gradient(155deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid rgba(111, 66, 193, 0.5);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .tahajji-card:hover {
+      transform: translateY(-5px);
+      border-color: #9b72e8;
+      box-shadow: 0 0.9rem 1.8rem rgba(111, 66, 193, 0.28) !important;
+    }
+
+    .badge-purple {
+      background-color: rgba(111, 66, 193, 0.2);
+      color: #c4a7f7;
+      border: 1px solid rgba(111, 66, 193, 0.45);
     }
   </style>
 </head>
-<body class="bg-black text-light">
+
+<body class="text-light">
 
 <!-- NAVBAR -->
-<nav class="navbar navbar-expand-lg navbar-dark bg-black border-bottom border-primary">
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black bg-opacity-75 border-bottom border-primary" style="backdrop-filter: blur(10px);">
   <div class="container">
     <a class="navbar-brand fw-bold text-primary" href="index.html">My PORTOFOLIO</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto gap-3">
+      <ul class="navbar-nav ms-auto gap-lg-2">
         <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tahfidz.html">Tahfidz</a></li>
-        <li class="nav-item"><a class="nav-link text-primary" href="tahajji.html">Tahajji</a></li>
+        <li class="nav-item"><a class="nav-link text-primary active" href="tahajji.html">Tahajji</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tugas.html">Tugas</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="mulazamah.html">Mulazamah</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasainggris.html">Bahasa Inggris</a></li>
@@ -48,41 +101,65 @@
 </nav>
 
 <!-- TAHAJJI CONTENT -->
-<section class="py-5 row g-4 justify-content-center">
-  <div class="container text-center">
-    <h1 class="fw-bold text-primary mb-3">Tahajji</h1>
-    <p class="text-primary mb-5">Dokumentasi pembelajaran Tahajji.</p>
+<main class="container py-5 mt-5">
 
-    <!-- SATU FOTO -->
-    <div class="row justify-content-center">
-      <div class="col-sm-10 col-md-6 col-lg-9">
-        <div class="border border-primary rounded-4 p-3">
+  <!-- HEADER JUDUL -->
+  <div class="text-center mb-5 pt-3">
+    <span class="badge badge-purple rounded-pill px-3 py-2 mb-2">
+      <i class="bi bi-journal-text me-1"></i>Dokumentasi
+    </span>
+    <h1 class="fw-bold text-light display-6 mb-2">Tahajji</h1>
+    <p class="text-secondary mb-0">Dokumentasi pembelajaran Tahajji dalam bentuk foto dan video</p>
+  </div>
+
+  <!-- FOTO & VIDEO -->
+  <div class="row g-4 justify-content-center">
+
+    <!-- FOTO KEGIATAN -->
+    <div class="col-md-10 col-lg-8">
+      <div class="card tahajji-card shadow h-100 overflow-hidden">
+        <div class="p-3 pb-0">
           <img
             src="Ismail (1).jpg"
-            class="img-fluid rounded-3"
-            alt="Foto Tahajji">
-          <p class="mt-3 mb-0 text-primary">Kegiatan Tahajji</p>
+            class="img-fluid rounded-3 w-100"
+            alt="Foto Kegiatan Tahajji">
         </div>
-        
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <h6 class="text-light fw-semibold mb-0">Kegiatan Tahajji</h6>
+          <span class="badge badge-purple">Foto</span>
+        </div>
       </div>
     </div>
+
+    <!-- VIDEO 1 -->
+    <div class="col-md-10 col-lg-8">
+      <div class="card tahajji-card shadow h-100 overflow-hidden">
+        <div class="ratio ratio-16x9 bg-black">
+          <iframe
+            src="https://www.youtube.com/embed/dV7p60Ilc_c?si=Q49FKg3kGBc3y4NA"
+            title="Video Tahajji"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerpolicy="strict-origin-when-cross-origin"
+            loading="lazy"
+            allowfullscreen>
+          </iframe>
+        </div>
+        <div class="card-body d-flex justify-content-between align-items-center">
+          <h6 class="text-light fw-semibold mb-0">Video Tahajji</h6>
+          <span class="badge badge-purple">YouTube</span>
+        </div>
+      </div>
+    </div>
+
   </div>
-  <!-- VIDEO 1 -->
-    <div class="col-md-6 col-lg-9">
-      <div class="card bg-black border border-primary shadow h-100">
-        <div class="ratio ratio-16x9">
-          <iframe  src="https://www.youtube.com/embed/dV7p60Ilc_c?si=Q49FKg3kGBc3y4NA" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        </div>
-        <div class="card-body text-center">
-          <h6 class="text-primary mb-0">Video Tahajji</h6>
-        </div>
-      </div>
-    </div>
-</section>
 
+</main>
 
-<footer class="bg-black border-top border-primary py-3 mt-5">
-  <div class="container text-center text-primary">© 2025 Web Profile Pribadi</div>
+<!-- FOOTER -->
+<footer class="bg-black border-top border-primary mt-5 py-4">
+  <div class="container text-center">
+    <p class="text-primary mb-0 small">© 2025 Tahajji – Web Profile Pribadi</p>
+  </div>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
