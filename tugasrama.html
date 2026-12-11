@@ -3,214 +3,395 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>My Task on my Day Off</title>
+  <title>My Task on my Day Off | Web PORTOFOLIO</title>
   <link rel="icon" type="image/png" href="logo.webp">
+
+  <!-- BOOTSTRAP 5 & BOOTSTRAP ICONS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
   <style>
-  :root{
-    /* KUNCI SEMUA WARNA JADI UNGU */
-    --bs-primary:#6f42c1;
-    --bs-primary-rgb:111,66,193;
+    :root {
+      --bs-primary: #6f42c1;
+      --bs-primary-rgb: 111, 66, 193;
+      --bs-link-color: #8c68cd;
+      --bs-link-hover-color: #b794f4;
+      --bs-border-color: #6f42c1;
+      --bs-focus-ring-color: rgba(111, 66, 193, .25);
+    }
 
-    /* LINK (INI PENYEBAB MASIH BIRU) */
-    --bs-link-color:#6f42c1;
-    --bs-link-hover-color:#6f42c1;
+    body {
+      background-color: #09090b;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-    /* BORDER & FOCUS */
-    --bs-border-color:#6f42c1;
-    --bs-focus-ring-color:rgba(111,66,193,.25);
-  }
-</style>
-  
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(111, 66, 193, 0.22) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, nav, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #b794f4 !important;
+      font-weight: 600;
+    }
+
+    .dayoff-card {
+      background: linear-gradient(155deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid rgba(111, 66, 193, 0.48);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .dayoff-card:hover {
+      border-color: #9b72e8;
+      box-shadow: 0 0.85rem 1.8rem rgba(111, 66, 193, 0.22) !important;
+    }
+
+    .media-card {
+      background-color: #111115;
+      border: 1px solid rgba(111, 66, 193, 0.5);
+      border-radius: 12px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .media-card:hover {
+      transform: translateY(-4px);
+      border-color: #9b72e8;
+      box-shadow: 0 0.75rem 1.5rem rgba(111, 66, 193, 0.25) !important;
+    }
+
+    .dayoff-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      border: 1px solid rgba(111, 66, 193, 0.25);
+    }
+
+    .badge-purple {
+      background-color: rgba(111, 66, 193, 0.2);
+      color: #c4a7f7;
+      border: 1px solid rgba(111, 66, 193, 0.45);
+    }
+  </style>
 </head>
-<body class="bg-black text-light">
 
-<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black border-bottom border-primary">
+<body class="text-light">
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black bg-opacity-75 border-bottom border-primary" style="backdrop-filter: blur(10px);">
   <div class="container">
-    <a class="navbar-brand fw-bold text-primary" href="#home">My PORTOFOLIO</a>
-    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+    <a class="navbar-brand fw-bold text-primary" href="index.html">My PORTOFOLIO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
       <span class="navbar-toggler-icon"></span>
     </button>
+
     <div class="collapse navbar-collapse" id="navMenu">
-      <ul class="navbar-nav ms-auto gap-3">
+      <ul class="navbar-nav ms-auto gap-lg-2">
         <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tahfidz.html">Tahfidz</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="tahajji.html">Tahajji</a></li>
-        <li class="nav-item"><a class="nav-link text-primary" href="tugas.html">Tugas</a></li>
+        <li class="nav-item"><a class="nav-link text-primary active" href="tugas.html">Tugas</a></li>
         <li class="nav-item"><a class="nav-link text-primary" href="mulazamah.html">Mulazamah</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="bahasainggris.html">Bahasa Inggris</a></li>
       </ul>
     </div>
   </div>
 </nav>
-<div class="card-body pt-5">
-  <h5 class="text-primary mb-4 text-center pt-5">My Task on my Day Off</h5>
-  <h5 class="text-primary mb-5 text-center pt-5">1. adzan dan iqomah di masjid</h5>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">🏖️ Ups, tugas liburan ini belum dikerjakan...</div>
+
+<!-- MAIN CONTENT -->
+<main class="container py-5 mt-5">
+
+  <!-- HEADER -->
+  <div class="text-center mb-5 pt-3">
+    <span class="badge badge-purple rounded-pill px-3 py-2 mb-2">
+      <i class="bi bi-sun me-1"></i>Dokumentasi Day Off
+    </span>
+    <h1 class="fw-bold text-light display-6 mb-2">My Task on my Day Off</h1>
+    <p class="text-secondary mb-3">Catatan aktivitas, dokumentasi foto, dan video saat hari libur</p>
+    <a href="tugas.html" class="btn btn-sm btn-outline-primary rounded-pill px-3">
+      <i class="bi bi-arrow-left me-1"></i>Kembali ke Menu Tugas
+    </a>
   </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">2. mengajak orang shalat jamaah ke masjid</h5>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">😅 Wah, gambarnya belum diambil nih</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">3. memberi hadiah dan mewawancarai marbot masjid</h5>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">🏖️ Ups, tugas liburan ini belum dikerjakan...</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">4. tasmi' satu juz ke ortu</h5>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">🏖️ Ups, tugas liburan ini belum dikerjakan...</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">5. berbicara 4 mata dengan ortu</h5>
-  <div class="row g-4 justify-content-center">
-      <div class="col-md-6 col-lg-4 justify-content-center">
-            <div class="card bg-black border border-primary shadow h-100 text-center">
-              <div class="card-body">
-                <h5 class="text-primary">Abi</h5>
-              </div>
-                <div class="rounded-4 p-3">
-                  <img
-                  src="ngobrol.jpg"
-                  class="img-fluid rounded-3"
-                  alt="Foto Tahajji">
-                </div>
-            </div>
-          </a>
-      </div>
-      <div class="col-md-6 col-lg-4 justify-content-center">
-            <div class="card bg-black border border-primary shadow h-100 text-center">
-              <div class="card-body">
-                <h5 class="text-primary">Umi</h5>
-              </div>
-                <div class="rounded-4 p-3">
-                  <img
-                  src="ngobrol2.jpg"
-                  class="img-fluid rounded-3"
-                  alt="Foto Tahajji">
-                </div>
-            </div>
-          </a>
-      </div>
-  </div>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">😥 Ups, file catatan dan video-nya hilang nih</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">6. memasak 5 menu makanan</h5>
-  <div class="d-flex flex-column align-items-center gap-4">
-    <div class="bg-black border-primary mb-0 py-3">
-        <div class="container text-primary text-center">sop</div>
+
+  <!-- 1. ADZAN DAN IQOMAH DI MASJID -->
+  <section class="card dayoff-card shadow-lg p-4 mb-4 text-center">
+    <h2 class="h5 fw-bold text-light mb-2">
+      <span class="badge bg-primary me-2">1</span>Adzan dan Iqomah di Masjid
+    </h2>
+    <p class="text-secondary small mb-0">🏖️ Ups, tugas liburan ini belum dikerjakan...</p>
+  </section>
+
+  <!-- 2. MENGAJAK ORANG SHALAT JAMAAH KE MASJID -->
+  <section class="card dayoff-card shadow-lg p-4 mb-4 text-center">
+    <h2 class="h5 fw-bold text-light mb-2">
+      <span class="badge bg-primary me-2">2</span>Mengajak Orang Shalat Jamaah ke Masjid
+    </h2>
+    <p class="text-secondary small mb-0">😅 Wah, gambarnya belum diambil nih</p>
+  </section>
+
+  <!-- 3. MEMBERI HADIAH DAN MEWAWANCARAI MARBOT MASJID -->
+  <section class="card dayoff-card shadow-lg p-4 mb-4 text-center">
+    <h2 class="h5 fw-bold text-light mb-2">
+      <span class="badge bg-primary me-2">3</span>Memberi Hadiah dan Mewawancarai Marbot Masjid
+    </h2>
+    <p class="text-secondary small mb-0">🏖️ Ups, tugas liburan ini belum dikerjakan...</p>
+  </section>
+
+  <!-- 4. TASMI' SATU JUZ KE ORTU -->
+  <section class="card dayoff-card shadow-lg p-4 mb-4 text-center">
+    <h2 class="h5 fw-bold text-light mb-2">
+      <span class="badge bg-primary me-2">4</span>Tasmi' Satu Juz ke Ortu
+    </h2>
+    <p class="text-secondary small mb-0">🏖️ Ups, tugas liburan ini belum dikerjakan...</p>
+  </section>
+
+  <!-- 5. BERBICARA 4 MATA DENGAN ORTU -->
+  <section class="card dayoff-card shadow-lg p-3 p-md-4 mb-4">
+    <div class="text-center mb-4">
+      <h2 class="h5 fw-bold text-light mb-0">
+        <span class="badge bg-primary me-2">5</span>Berbicara 4 Mata dengan Ortu
+      </h2>
     </div>
-    
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://www.youtube.com/embed/ckI0uFAYP-g?si=BQJrGsJizBf7YI7P"
-          allowfullscreen>
-          </iframe>
+
+    <div class="row g-4 justify-content-center mb-3">
+      <div class="col-md-6 col-lg-5">
+        <div class="card media-card h-100 text-center">
+          <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-primary fw-bold mb-0">Abi</h3>
+            <span class="badge badge-purple">Foto</span>
+          </div>
+          <div class="p-3 pt-1">
+            <img
+              src="ngobrol.jpg"
+              class="img-fluid rounded-3 dayoff-img"
+              alt="Dokumentasi berbicara dengan Abi"
+              loading="lazy">
+          </div>
+        </div>
       </div>
 
-    <div class="bg-black border-primary mb-0 py-3">
-        <div class="container text-primary text-center">brokoli</div>
+      <div class="col-md-6 col-lg-5">
+        <div class="card media-card h-100 text-center">
+          <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-primary fw-bold mb-0">Umi</h3>
+            <span class="badge badge-purple">Foto</span>
+          </div>
+          <div class="p-3 pt-1">
+            <img
+              src="ngobrol2.jpg"
+              class="img-fluid rounded-3 dayoff-img"
+              alt="Dokumentasi berbicara dengan Umi"
+              loading="lazy">
+          </div>
+        </div>
+      </div>
     </div>
-    
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://www.youtube.com/embed/hni3h6t8U9c?si=K3vjxehzock-jLFJ"
-          allowfullscreen>
-          </iframe>
-      </div>
-    
-    <div class="bg-black border-primary mb-0 py-3">
-        <div class="container text-primary text-center">tahu cambah</div>
-    </div>
-    
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://www.youtube.com/embed/qPAHhcwMZsc?si=HD8e973zIvcYlne9"
-          allowfullscreen>
-          </iframe>
-      </div>
-    
-    <div class="bg-black border-primary mb-0 py-3">
-        <div class="container text-primary text-center">sawi</div>
-    </div>
-    
-    
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://www.youtube.com/embed/G3wfDVsqSkU?si=7wQBSxPYuuVyUte2"
-          allowfullscreen>
-          </iframe>
-      
-      </div>
-  </div>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">📌 5 Done, 1 tanpa video</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">7. menghadiri kajian ofline</h5>
-  <div class="row g-4 justify-content-center">
-      <div class="col-md-6 col-lg-4 justify-content-center">
-            <div class="card bg-black border border-primary shadow h-100 text-center">
-                <div class="rounded-4 p-3">
-                  <img
-                  src="kajian ofline (1).jpg"
-                  class="img-fluid rounded-3"
-                  alt="Foto Tahajji">
-                </div>
-            </div>
-          </a>
-      </div>
-  </div>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">😥 Ups, file catatan-nya hilang nih</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">8. menyimak kajian online</h5>
-  <div class="row g-4 justify-content-center">
-      <div class="col-md-6 col-lg-4 justify-content-center">
-            <div class="card bg-black border border-primary shadow h-100 text-center">
-                <div class="rounded-4 p-3">
-                  <img
-                  src="kajian online (2).jpg"
-                  class="img-fluid rounded-3"
-                  alt="Foto Tahajji">
-                </div>
-            </div>
-          </a>
-      </div>
-      <div class="col-md-6 col-lg-4 justify-content-center">
-            <div class="card bg-black border border-primary shadow h-100 text-center">
-                <div class="rounded-4 p-3">
-                  <img
-                  src="kajian online (3).jpg"
-                  class="img-fluid rounded-3"
-                  alt="Foto Tahajji">
-                </div>
-            </div>
-          </a>
-      </div>
-  </div>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">😥 Ups, file catatan-nya hilang nih</div>
-  </div>
-  <h5 class="text-primary mt-4 mb-5 text-center pt-5">9. video vlog bahasa arab</h5>
-  <div class="bg-black border-primary mb-0 py-3">
-    <div class="container text-primary text-center mb-5">
-        😵 Masih kurang nih…  📌 Baru bikin 1, harusnya 2  ⏱️ Durasi masih 1 menit harusnya 5 menit
-    </div>
-  </div>
-   
-  <div class="d-flex flex-column align-items-center gap-4">
-    
-      <div class="ratio ratio-16x9 w-75 mb-3 ">
-        <iframe src="https://www.youtube.com/embed/nut0T0sSKTQ?si=7bkNamcdugyG-awE"
-          allowfullscreen>
-          </iframe>
-      </div>
-    
-  </div>
-</div>
 
+    <p class="text-secondary small text-center mb-0">😥 Ups, file catatan dan video-nya hilang nih</p>
+  </section>
 
-<footer class="bg-black border-top border-primary mb-0 py-3">
-  <div class="container text-primary text-center">© 2025 Web Profile Pribadi</div>
+  <!-- 6. MEMASAK 5 MENU MAKANAN -->
+  <section class="card dayoff-card shadow-lg p-3 p-md-4 mb-4">
+    <div class="text-center mb-4">
+      <h2 class="h5 fw-bold text-light mb-1">
+        <span class="badge bg-primary me-2">6</span>Memasak 5 Menu Makanan
+      </h2>
+      <span class="text-primary small fw-semibold">📌 5 Done, 1 tanpa video</span>
+    </div>
+
+    <div class="row g-4 justify-content-center">
+      <div class="col-md-6">
+        <div class="card media-card h-100 overflow-hidden">
+          <div class="ratio ratio-16x9 bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/ckI0uFAYP-g?si=BQJrGsJizBf7YI7P"
+              title="Memasak Sop"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-light fw-semibold mb-0">Sop</h3>
+            <span class="badge badge-purple">Menu 1</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card media-card h-100 overflow-hidden">
+          <div class="ratio ratio-16x9 bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/hni3h6t8U9c?si=K3vjxehzock-jLFJ"
+              title="Memasak Brokoli"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-light fw-semibold mb-0">Brokoli</h3>
+            <span class="badge badge-purple">Menu 2</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card media-card h-100 overflow-hidden">
+          <div class="ratio ratio-16x9 bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/qPAHhcwMZsc?si=HD8e973zIvcYlne9"
+              title="Memasak Tahu Cambah"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-light fw-semibold mb-0">Tahu Cambah</h3>
+            <span class="badge badge-purple">Menu 3</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="col-md-6">
+        <div class="card media-card h-100 overflow-hidden">
+          <div class="ratio ratio-16x9 bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/G3wfDVsqSkU?si=7wQBSxPYuuVyUte2"
+              title="Memasak Sawi"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-light fw-semibold mb-0">Sawi</h3>
+            <span class="badge badge-purple">Menu 4</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. MENGHADIRI KAJIAN OFFLINE -->
+  <section class="card dayoff-card shadow-lg p-3 p-md-4 mb-4">
+    <div class="text-center mb-4">
+      <h2 class="h5 fw-bold text-light mb-0">
+        <span class="badge bg-primary me-2">7</span>Menghadiri Kajian Offline
+      </h2>
+    </div>
+
+    <div class="row justify-content-center mb-3">
+      <div class="col-md-8 col-lg-6">
+        <div class="card media-card p-2">
+          <img
+            src="kajian ofline (1).jpg"
+            class="img-fluid rounded-3 dayoff-img"
+            alt="Dokumentasi kajian offline"
+            loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <p class="text-secondary small text-center mb-0">😥 Ups, file catatan-nya hilang nih</p>
+  </section>
+
+  <!-- 8. MENYIMAK KAJIAN ONLINE -->
+  <section class="card dayoff-card shadow-lg p-3 p-md-4 mb-4">
+    <div class="text-center mb-4">
+      <h2 class="h5 fw-bold text-light mb-0">
+        <span class="badge bg-primary me-2">8</span>Menyimak Kajian Online
+      </h2>
+    </div>
+
+    <div class="row g-4 justify-content-center mb-3">
+      <div class="col-md-6 col-lg-5">
+        <div class="card media-card p-2">
+          <img
+            src="kajian online (2).jpg"
+            class="img-fluid rounded-3 dayoff-img"
+            alt="Dokumentasi kajian online 1"
+            loading="lazy">
+        </div>
+      </div>
+
+      <div class="col-md-6 col-lg-5">
+        <div class="card media-card p-2">
+          <img
+            src="kajian online (3).jpg"
+            class="img-fluid rounded-3 dayoff-img"
+            alt="Dokumentasi kajian online 2"
+            loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <p class="text-secondary small text-center mb-0">😥 Ups, file catatan-nya hilang nih</p>
+  </section>
+
+  <!-- 9. VIDEO VLOG BAHASA ARAB -->
+  <section class="card dayoff-card shadow-lg p-3 p-md-4">
+    <div class="text-center mb-4">
+      <h2 class="h5 fw-bold text-light mb-2">
+        <span class="badge bg-primary me-2">9</span>Video Vlog Bahasa Arab
+      </h2>
+      <p class="text-secondary small mb-0">
+        😵 Masih kurang nih… • 📌 Baru bikin 1, harusnya 2 • ⏱️ Durasi masih 1 menit harusnya 5 menit
+      </p>
+    </div>
+
+    <div class="row justify-content-center">
+      <div class="col-md-10 col-lg-8">
+        <div class="card media-card h-100 overflow-hidden">
+          <div class="ratio ratio-16x9 bg-black">
+            <iframe
+              src="https://www.youtube.com/embed/nut0T0sSKTQ?si=7bkNamcdugyG-awE"
+              title="Video Vlog Bahasa Arab"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              loading="lazy"
+              allowfullscreen>
+            </iframe>
+          </div>
+          <div class="card-body d-flex justify-content-between align-items-center">
+            <h3 class="h6 text-light fw-semibold mb-0">Vlog Bahasa Arab</h3>
+            <span class="badge badge-purple">YouTube</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="bg-black border-top border-primary mt-5 py-4">
+  <div class="container text-center">
+    <p class="text-primary mb-0 small">© 2025 Web Profile Pribadi</p>
+  </div>
 </footer>
 
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
