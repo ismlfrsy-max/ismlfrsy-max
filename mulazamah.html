@@ -3,196 +3,375 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Web PORTOFOLIO</title>
+  <title>Mulazamah | Web PORTOFOLIO</title>
   <link rel="icon" type="image/png" href="logo.webp">
+
+  <!-- BOOTSTRAP 5 & BOOTSTRAP ICONS -->
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
   <style>
-  :root{
-    /* KUNCI SEMUA WARNA JADI UNGU */
-    --bs-primary:#6f42c1;
-    --bs-primary-rgb:111,66,193;
+    :root {
+      --bs-primary: #6f42c1;
+      --bs-primary-rgb: 111, 66, 193;
+      --bs-link-color: #8c68cd;
+      --bs-link-hover-color: #b794f4;
+      --bs-border-color: #6f42c1;
+      --bs-focus-ring-color: rgba(111, 66, 193, .25);
+    }
 
-    /* LINK (INI PENYEBAB MASIH BIRU) */
-    --bs-link-color:#6f42c1;
-    --bs-link-hover-color:#6f42c1;
+    body {
+      background-color: #09090b;
+      position: relative;
+      overflow-x: hidden;
+    }
 
-    /* BORDER & FOCUS */
-    --bs-border-color:#6f42c1;
-    --bs-focus-ring-color:rgba(111,66,193,.25);
-  }
-</style>
-  
+    body::before {
+      content: "";
+      position: fixed;
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 720px;
+      height: 380px;
+      background: radial-gradient(circle, rgba(111, 66, 193, 0.22) 0%, rgba(9, 9, 11, 0) 70%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    main, nav, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    .navbar-nav .nav-link {
+      transition: color 0.2s ease;
+    }
+
+    .navbar-nav .nav-link:hover,
+    .navbar-nav .nav-link.active {
+      color: #b794f4 !important;
+      font-weight: 600;
+    }
+
+    .mulazamah-card {
+      background: linear-gradient(155deg, #131318 0%, #0d0d11 100%);
+      border: 1px solid rgba(111, 66, 193, 0.5);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+    }
+
+    .mulazamah-card:hover {
+      transform: translateY(-5px);
+      border-color: #9b72e8;
+      box-shadow: 0 0.9rem 1.8rem rgba(111, 66, 193, 0.28) !important;
+    }
+
+    .cover-img {
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      object-fit: cover;
+      border: 1px solid rgba(111, 66, 193, 0.3);
+    }
+
+    .badge-purple {
+      background-color: rgba(111, 66, 193, 0.2);
+      color: #c4a7f7;
+      border: 1px solid rgba(111, 66, 193, 0.45);
+    }
+
+    /* Custom Nav Pills untuk Filter Kitab Tasmi' */
+    .tasmi-pills .nav-link {
+      color: #c4a7f7;
+      background-color: rgba(111, 66, 193, 0.14);
+      border: 1px solid rgba(111, 66, 193, 0.45);
+      border-radius: 999px;
+      padding: 0.55rem 1.35rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .tasmi-pills .nav-link:hover {
+      background-color: rgba(111, 66, 193, 0.3);
+      color: #ffffff;
+    }
+
+    .tasmi-pills .nav-link.active {
+      background-color: #6f42c1;
+      border-color: #9b72e8;
+      color: #ffffff;
+      box-shadow: 0 0.4rem 1rem rgba(111, 66, 193, 0.35);
+    }
+  </style>
 </head>
-<body class="bg-black text-light">
 
-  <nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black border-bottom border-primary">
-    <div class="container">
-      <a class="navbar-brand fw-bold text-primary" href="#home">My PORTOFOLIO</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navMenu">
-        <ul class="navbar-nav ms-auto gap-3">
-          <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="tahfidz.html">Tahfidz</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="tahajji.html">Tahajji</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="tugas.html">Tugas</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="mulazamah.html">Mulazamah</a></li>
-          <li class="nav-item"><a class="nav-link text-primary" href="bahasainggris.html">Bahasa Inggris</a></li>
-        </ul>
-      </div>
-    </div>
-  </nav>
+<body class="text-light">
 
-  <!-- IT SECTION -->
-  <section class="container py-5 mt-5">
-    <div class="text-center mb-5">
-      <h1 class="fw-bold text-light">Karya tulis</h1>
-      <p class="text-primary mt-2">
-        
-      </p>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg fixed-top navbar-dark bg-black bg-opacity-75 border-bottom border-primary" style="backdrop-filter: blur(10px);">
+  <div class="container">
+    <a class="navbar-brand fw-bold text-primary" href="index.html">My PORTOFOLIO</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto gap-lg-2">
+        <li class="nav-item"><a class="nav-link text-primary" href="index.html">Home</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="bahasaarab.html">Bahasa Arab</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="it.html">IT</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="tahfidz.html">Tahfidz</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="tahajji.html">Tahajji</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="tugas.html">Tugas</a></li>
+        <li class="nav-item"><a class="nav-link text-primary active" href="mulazamah.html">Mulazamah</a></li>
+        <li class="nav-item"><a class="nav-link text-primary" href="bahasainggris.html">Bahasa Inggris</a></li>
+      </ul>
     </div>
-    <!-- LINK GRID -->
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="container py-5 mt-5">
+
+  <!-- HEADER UTAMA -->
+  <div class="text-center mb-5 pt-3">
+    <span class="badge badge-purple rounded-pill px-3 py-2 mb-2">
+      <i class="bi bi-book-half me-1"></i>Karya Tulis & Setoran
+    </span>
+    <h1 class="fw-bold text-light display-6 mb-2">Mulazamah</h1>
+    <p class="text-secondary mb-0">
+      Dokumentasi portofolio karya tulis serta video tasmi' per marhalah
+    </p>
+  </div>
+
+  <!-- BAGIAN 1: KARYA TULIS -->
+  <section class="mb-5 pb-3">
+    <div class="d-flex align-items-center justify-content-between border-bottom border-primary border-opacity-25 pb-2 mb-4">
+      <h2 class="h4 fw-bold text-light mb-0">Karya Tulis</h2>
+      <span class="badge badge-purple rounded-pill">3 Portofolio</span>
+    </div>
+
     <div class="row g-4 justify-content-center">
-
-      <!-- LINK ITEM -->
-      <div class="col-md-6 col-lg-4 justify-content-center">
-        <a href="https://drive.google.com/file/d/11JeNNaB9zv_AcaTzFrymsQdUtdVV4Rn7/view?usp=sharing" target="_blank" class="text-decoration-none">
-          <div class="card bg-black border border-primary shadow h-100 text-center">
-            <div class="card-body">
-              <h5 class="text-primary">Portofolio Aqidatuna</h5>
+      <!-- AQIDATUNA -->
+      <div class="col-sm-8 col-md-6 col-lg-4">
+        <a href="https://drive.google.com/file/d/11JeNNaB9zv_AcaTzFrymsQdUtdVV4Rn7/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="card mulazamah-card shadow h-100 text-center">
+            <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h6 text-primary fw-bold mb-0">Portofolio Aqidatuna</h3>
+              <span class="badge badge-purple">PDF <i class="bi bi-box-arrow-up-right ms-1"></i></span>
             </div>
-              <div class="rounded-4 p-3">
-                <img
+            <div class="p-3 pt-1">
+              <img
                 src="sampulaq.jpg"
-                class="img-fluid rounded-3"
-                alt="Foto Tahajji">
-              </div>
+                class="img-fluid rounded-3 cover-img"
+                alt="Sampul Portofolio Aqidatuna">
+            </div>
           </div>
         </a>
       </div>
 
-      <div class="col-md-6 col-lg-4">
-        <a href="https://drive.google.com/file/d/1JKDtOHkADC9tDJY32OyGlzddiZHb-Z7Q/view?usp=sharing" target="_blank" class="text-decoration-none">
-          <div class="card bg-black border border-primary shadow h-100 text-center">
-            <div class="card-body">
-              <h5 class="text-primary">Portofolio Fathul Ali</h5>
+      <!-- FATHUL ALI -->
+      <div class="col-sm-8 col-md-6 col-lg-4">
+        <a href="https://drive.google.com/file/d/1JKDtOHkADC9tDJY32OyGlzddiZHb-Z7Q/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="card mulazamah-card shadow h-100 text-center">
+            <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h6 text-primary fw-bold mb-0">Portofolio Fathul Ali</h3>
+              <span class="badge badge-purple">PDF <i class="bi bi-box-arrow-up-right ms-1"></i></span>
             </div>
-            <div class="rounded-4 p-3">
-                <img
+            <div class="p-3 pt-1">
+              <img
                 src="sampulfi.jpg"
-                class="img-fluid rounded-3"
-                alt="Foto Tahajji">
+                class="img-fluid rounded-3 cover-img"
+                alt="Sampul Portofolio Fathul Ali">
             </div>
-              
           </div>
         </a>
       </div>
 
-      <div class="col-md-6 col-lg-4">
-        <a href="https://drive.google.com/file/d/1EZYxIkysKLe-A53O6V8EVZ7q7efrF4tz/view?usp=sharing" target="_blank" class="text-decoration-none">
-          <div class="card bg-black border border-primary shadow h-100 text-center">
-            <div class="card-body">
-              <h5 class="text-primary">Portofolio Nabiyyuna</h5>
+      <!-- NABIYYUNA -->
+      <div class="col-sm-8 col-md-6 col-lg-4">
+        <a href="https://drive.google.com/file/d/1EZYxIkysKLe-A53O6V8EVZ7q7efrF4tz/view?usp=sharing" target="_blank" rel="noopener noreferrer" class="text-decoration-none">
+          <div class="card mulazamah-card shadow h-100 text-center">
+            <div class="card-body pb-2 d-flex justify-content-between align-items-center">
+              <h3 class="h6 text-primary fw-bold mb-0">Portofolio Nabiyyuna</h3>
+              <span class="badge badge-purple">PDF <i class="bi bi-box-arrow-up-right ms-1"></i></span>
             </div>
-            <div class="rounded-4 p-3">
-                <img
+            <div class="p-3 pt-1">
+              <img
                 src="sampulna.jpg"
-                class="img-fluid rounded-3"
-                alt="Foto Tahajji">
+                class="img-fluid rounded-3 cover-img"
+                alt="Sampul Portofolio Nabiyyuna">
             </div>
-              
           </div>
         </a>
       </div>
-
-      
     </div>
   </section>
 
-  
+  <!-- BAGIAN 2: VIDEO TASMI' (DENGAN TAB PER KITAB) -->
+  <section>
+    <div class="text-center mb-4">
+      <h2 class="h3 fw-bold text-light mb-2">Video Tasmi'</h2>
+      <p class="text-secondary small mb-4">Pilih kitab di bawah untuk melihat dokumentasi tasmi' Marhalah 1 – 3</p>
 
-<!-- FOOTER -->
+      <!-- TAB PILLS -->
+      <ul class="nav nav-pills tasmi-pills justify-content-center gap-2 mb-4" id="tasmiTab" role="tablist">
+        <li class="nav-item" role="presentation">
+          <button class="nav-link active" id="aqidatuna-tab" data-bs-toggle="pill" data-bs-target="#aqidatuna-pane" type="button" role="tab" aria-controls="aqidatuna-pane" aria-selected="true">
+            Aqidatuna
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="fathulali-tab" data-bs-toggle="pill" data-bs-target="#fathulali-pane" type="button" role="tab" aria-controls="fathulali-pane" aria-selected="false">
+            Fathul Ali
+          </button>
+        </li>
+        <li class="nav-item" role="presentation">
+          <button class="nav-link" id="nabiyyuna-tab" data-bs-toggle="pill" data-bs-target="#nabiyyuna-pane" type="button" role="tab" aria-controls="nabiyyuna-pane" aria-selected="false">
+            Nabiyyuna
+          </button>
+        </li>
+      </ul>
+    </div>
 
-  <div class="card-body pt-5">
-    <h3 class="fw-bold text-light mb-4 text-center pt-5">video tasmi'</h3>
-    <h5 class="text-primary mb-4 text-center pt-5">video tasmi' Aqidatuna</h5>
+    <!-- TAB CONTENT -->
+    <div class="tab-content" id="tasmiTabContent">
 
-    <div class="d-flex flex-column align-items-center gap-4">
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 1</h5>
+      <!-- TAB 1: AQIDATUNA -->
+      <div class="tab-pane fade show active" id="aqidatuna-pane" role="tabpanel" aria-labelledby="aqidatuna-tab" tabindex="0">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1bK_jxzGmXGjgek6Ueo0GsJWgGPEXV99D/preview" title="Tasmi Aqidatuna Marhalah 1" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 1</h6>
+                <span class="badge badge-purple">Aqidatuna</span>
+              </div>
+            </div>
+          </div>
 
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1bK_jxzGmXGjgek6Ueo0GsJWgGPEXV99D/preview"
-          allowfullscreen></iframe>
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1TQHo61neEfpODoeT9pX3XuCq94Wmxl8i/preview" title="Tasmi Aqidatuna Marhalah 2" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 2</h6>
+                <span class="badge badge-purple">Aqidatuna</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1ureA-MahKvY-WS6wkjHYDpypP7sWhStX/preview" title="Tasmi Aqidatuna Marhalah 3" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 3</h6>
+                <span class="badge badge-purple">Aqidatuna</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 2</h5>
 
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1TQHo61neEfpODoeT9pX3XuCq94Wmxl8i/preview"
-          allowfullscreen></iframe>
+      <!-- TAB 2: FATHUL ALI -->
+      <div class="tab-pane fade" id="fathulali-pane" role="tabpanel" aria-labelledby="fathulali-tab" tabindex="0">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1zIKsmqb55mV2ClJuzodFdsFYnboZdrhL/preview" title="Tasmi Fathul Ali Marhalah 1" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 1</h6>
+                <span class="badge badge-purple">Fathul Ali</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1s1JM2d_bvd1-gvpAxHchq9fED9eMlnor/preview" title="Tasmi Fathul Ali Marhalah 2" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 2</h6>
+                <span class="badge badge-purple">Fathul Ali</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/10BF7FWJOR-h-YvVh7IEGCSY3vsnWbbq4/preview" title="Tasmi Fathul Ali Marhalah 3" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 3</h6>
+                <span class="badge badge-purple">Fathul Ali</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 3</h5>
 
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1ureA-MahKvY-WS6wkjHYDpypP7sWhStX/preview"
-          allowfullscreen></iframe>
-      </div>
+      <!-- TAB 3: NABIYYUNA -->
+      <div class="tab-pane fade" id="nabiyyuna-pane" role="tabpanel" aria-labelledby="nabiyyuna-tab" tabindex="0">
+        <div class="row g-4 justify-content-center">
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1xpguX5xk7RcHp-P0tC-Vite9vYpqLfoY/preview" title="Tasmi Nabiyyuna Marhalah 1" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 1</h6>
+                <span class="badge badge-purple">Nabiyyuna</span>
+              </div>
+            </div>
+          </div>
 
-      <h5 class="text-primary mb-4 text-center pt-5">video tasmi' Fathul ali</h5>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 1</h5>
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1xV8y40JiZwh3f-BqL78tFozw2yIIRTZ_/preview" title="Tasmi Nabiyyuna Marhalah 2" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 2</h6>
+                <span class="badge badge-purple">Nabiyyuna</span>
+              </div>
+            </div>
+          </div>
 
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1zIKsmqb55mV2ClJuzodFdsFYnboZdrhL/preview"
-          allowfullscreen></iframe>
-      </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 2</h5>
-
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1s1JM2d_bvd1-gvpAxHchq9fED9eMlnor/preview"
-          allowfullscreen></iframe>
-      </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 3</h5>
-
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/10BF7FWJOR-h-YvVh7IEGCSY3vsnWbbq4/preview"
-          allowfullscreen></iframe>
-      </div>
-
-      <h5 class="text-primary mb-4 text-center pt-5">video tasmi' Nabiyyuna</h5>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 1</h5>
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1xpguX5xk7RcHp-P0tC-Vite9vYpqLfoY/preview"
-          allowfullscreen></iframe>
-      </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 2</h5>
-
-
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1xV8y40JiZwh3f-BqL78tFozw2yIIRTZ_/preview"
-          allowfullscreen></iframe>
-      </div>
-      <h5 class="text-primary mb-4 text-center pt-5">Marhalah 3</h5>
-
-      <div class="ratio ratio-16x9 w-75">
-        <iframe src="https://drive.google.com/file/d/1CxataXs8M1d1zVhP6oWS0_zNmPHhMmwv/preview"
-          allowfullscreen></iframe>
+          <div class="col-md-6 col-lg-4">
+            <div class="card mulazamah-card shadow h-100 overflow-hidden">
+              <div class="ratio ratio-16x9 bg-black">
+                <iframe src="https://drive.google.com/file/d/1CxataXs8M1d1zVhP6oWS0_zNmPHhMmwv/preview" title="Tasmi Nabiyyuna Marhalah 3" allow="autoplay; fullscreen" loading="lazy"></iframe>
+              </div>
+              <div class="card-body d-flex justify-content-between align-items-center">
+                <h6 class="text-light fw-semibold mb-0">Marhalah 3</h6>
+                <span class="badge badge-purple">Nabiyyuna</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
 
     </div>
+  </section>
 
+</main>
 
-    
+<!-- FOOTER -->
+<footer class="bg-black border-top border-primary mt-5 py-4">
+  <div class="container text-center">
+    <p class="text-primary mb-0 small">© 2025 Mulazamah – Web Profile Pribadi</p>
   </div>
-
-
-
-
-<footer class="bg-black border-top border-primary mb-0 py-3">
-  <div class="container text-primary text-center">© 2025 Web Profile Pribadi</div>
 </footer>
 
-
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
