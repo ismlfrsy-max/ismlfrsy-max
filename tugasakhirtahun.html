@@ -98,6 +98,7 @@
       color: #c4a7f7;
       border: 1px solid rgba(111, 66, 193, 0.45);
     }
+
     .portrait-img {
       width: 100%;
       max-height: 440px;
@@ -235,6 +236,7 @@
     </div>
   </section>
 
+  <!-- 3. KEEP IN TOUCH -->
   <section class="card holiday-card shadow-lg p-3 p-md-4 mb-5">
     <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 border-bottom border-primary border-opacity-25 pb-3 mb-4">
       <h2 class="h5 fw-bold text-light mb-0">
@@ -290,21 +292,32 @@
 
   <!-- MINI GAME DINO -->
   <section class="card holiday-card shadow-lg p-3 p-md-4">
-    <div class="d-flex justify-content-between align-items-center mb-3">
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3">
       <h2 class="h6 fw-bold text-light mb-0">
         <i class="bi bi-controller text-primary me-2"></i>Mini Break — Dino Game
       </h2>
-      <span class="badge badge-purple">Interaktif</span>
+      <div class="d-flex align-items-center gap-2">
+        <span class="badge badge-purple">Interaktif</span>
+        <a href="https://chromedino.com" target="_blank" rel="noopener noreferrer" class="btn btn-sm btn-outline-primary py-0 px-2 small">
+          Buka di Tab Baru <i class="bi bi-box-arrow-up-right ms-1"></i>
+        </a>
+      </div>
     </div>
-    <div class="ratio ratio-16x9 rounded-3 overflow-hidden border border-primary border-opacity-25 bg-black">
+
+    <div id="dinoGameBox" class="ratio ratio-16x9 rounded-3 overflow-hidden border border-primary border-opacity-25 bg-black">
       <iframe
-        src="https://chromedino.com/embed"
+        src="https://chromedino.com/embed/"
         title="Chrome Dino Game"
         scrolling="no"
-        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade"
+        allow="autoplay; fullscreen"
         allowfullscreen>
       </iframe>
     </div>
+
+    <p class="text-secondary small mt-3 mb-0">
+      Catatan: Jika layar game tetap hitam karena diblokir browser/jaringan atau situs sumber, klik <strong>Buka di Tab Baru</strong> untuk memainkannya langsung.
+    </p>
   </section>
 
 </main>
@@ -317,5 +330,40 @@
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  const dinoContainer = document.getElementById("dinoGameBox");
+  let isPlayingDino = false;
+  let lockedScrollY = 0;
+
+  if (dinoContainer) {
+    dinoContainer.addEventListener("mouseenter", () => {
+      isPlayingDino = true;
+      lockedScrollY = window.scrollY;
+    });
+
+    dinoContainer.addEventListener("mouseleave", () => {
+      isPlayingDino = false;
+    });
+
+    dinoContainer.addEventListener("click", () => {
+      isPlayingDino = true;
+      lockedScrollY = window.scrollY;
+    });
+  }
+
+  window.addEventListener("keydown", function (e) {
+    const gameKeys = ["Space", "ArrowUp", "ArrowDown"];
+    const activeEl = document.activeElement;
+    const isIframeFocused = activeEl && activeEl.tagName === "IFRAME";
+
+    if ((isPlayingDino || isIframeFocused) && gameKeys.includes(e.code)) {
+      e.preventDefault();
+      const targetY = lockedScrollY || window.scrollY;
+      requestAnimationFrame(() => {
+        window.scrollTo(0, targetY);
+      });
+    }
+  }, { passive: false });
+</script>
 </body>
 </html>
